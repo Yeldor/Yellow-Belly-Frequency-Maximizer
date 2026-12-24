@@ -9,7 +9,7 @@ namespace
         return juce::String (v, 1) + " Hz";
     }
 
-    juce::String dbString (float v, int) { return juce::String (v, 2) + " dB"; }
+    juce::String dbString (float v, int) { return juce::String (std::abs (v) < 0.005f ? 0.0f : v, 2) + " dB"; }   // no "-0.00"
     juce::String msString (float v, int)
     {
         if (v < 10.0f) return juce::String (v, 2) + " ms";
