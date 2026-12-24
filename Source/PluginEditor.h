@@ -5,7 +5,7 @@
 
 #include "PluginProcessor.h"
 #include "SpectrumComponent.h"
-#include "YellumBar.h"
+#include "BrandBar.h"
 
 class FreqMaxLookAndFeel : public juce::LookAndFeel_V4
 {
@@ -54,8 +54,8 @@ private:
     juce::Label titleLabel { {}, "FREQUENCY MAXIMIZER" };
     juce::Label grLabel    { {}, "GR  0.0 dB" };
 
-    yellum::BrandBar brand;
-    int faceHeight() const { return getHeight() - yellum::BrandBar::height; }
+    brandkit::BrandBar brand;
+    int faceHeight() const { return getHeight() - brandkit::BrandBar::height; }
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FreqMaximizerEditor)
 };

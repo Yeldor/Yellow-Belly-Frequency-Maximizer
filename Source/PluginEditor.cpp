@@ -89,8 +89,8 @@ FreqMaximizerEditor::FreqMaximizerEditor (FreqMaximizerProcessor& p)
     addAndMakeVisible (brand);
 
     setResizable (true, true);
-    setResizeLimits (720, 420 + yellum::BrandBar::height, 1600, 1100 + yellum::BrandBar::height);
-    setSize (900, 540 + yellum::BrandBar::height);
+    setResizeLimits (720, 420 + brandkit::BrandBar::height, 1600, 1100 + brandkit::BrandBar::height);
+    setSize (900, 540 + brandkit::BrandBar::height);
 
     startTimerHz (15);
 }
@@ -144,7 +144,7 @@ void FreqMaximizerEditor::paint (juce::Graphics& g)
 void FreqMaximizerEditor::resized()
 {
     auto bounds = getLocalBounds();
-    brand.setBounds (bounds.removeFromBottom (yellum::BrandBar::height));
+    brand.setBounds (bounds.removeFromBottom (brandkit::BrandBar::height));
     auto header = bounds.removeFromTop (38).reduced (12, 4);
     titleLabel.setBounds (header.removeFromLeft (260));
     bypassButton.setBounds (header.removeFromRight (90));

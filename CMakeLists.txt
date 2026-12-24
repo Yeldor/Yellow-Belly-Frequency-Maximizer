@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(FrequencyMaximizer VERSION 0.2.0 LANGUAGES C CXX)
+project(FrequencyMaximizer VERSION 0.2.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,18 +22,18 @@ else()
     FetchContent_MakeAvailable(JUCE)
 endif()
 
-include(yellum/yellum.cmake)
+include(brandkit/brandkit.cmake)
 
 # The manufacturer and plugin codes never change: DAWs find the plugin in saved
 # projects by them, whatever it is called.
 juce_add_plugin(FreqMaximizer
     VERSION                  ${PROJECT_VERSION}
-    COMPANY_NAME             "Yellum"
+    COMPANY_NAME             "${BRAND}"
     PLUGIN_MANUFACTURER_CODE Labs
     PLUGIN_CODE              FrMx
     FORMATS                  VST3 AU Standalone
-    PRODUCT_NAME             "Yellum Frequency Maximizer"
-    ICON_BIG                 "${CMAKE_CURRENT_SOURCE_DIR}/yellum/farmer-icon.png"
+    PRODUCT_NAME             "${BRAND} Frequency Maximizer"
+    ICON_BIG                 "${CMAKE_CURRENT_SOURCE_DIR}/brandkit/farmer-icon.png"
     BUNDLE_ID                "com.lab.freqmaximizer"
     IS_SYNTH                 FALSE
     NEEDS_MIDI_INPUT         FALSE
@@ -54,9 +54,9 @@ target_compile_definitions(FreqMaximizer PRIVATE
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0)
 
-yellum_brand(FreqMaximizer
-    PRODUCT "Yellum Frequency Maximizer"
-    REPO    Yellum-Frequency-Maximizer
+brandkit_add(FreqMaximizer
+    PRODUCT "${BRAND} Frequency Maximizer"
+    REPO    ${BRAND_SLUG}-Frequency-Maximizer
     KEY     frequency-maximizer-win64)
 
 target_link_libraries(FreqMaximizer PRIVATE
